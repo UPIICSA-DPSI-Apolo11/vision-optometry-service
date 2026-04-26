@@ -1,0 +1,410 @@
+openapi: 3.0.0
+info:
+  title: Servicio de Optometría - Optometrista
+  version: 1.0.0
+  description: Servicio rest para que el optometrista gestione consultas, exámenes y solicitudes de lentes.
+
+servers:
+  - url: http://localhost:8080/api
+
+paths:
+
+  /optometrista/pacientes:
+    get:
+      summary: Ver pacientes asignados
+      description: Obtiene la lista de pacientes asignados al optometrista
+      responses:
+        '200':
+          description: Lista de pacientes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Paciente'
+        '204':
+          description: No hay pacientes asignados
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /optometrista/consulta/iniciar:
+    post:
+      summary: Iniciar consulta
+      description: Marca el inicio de una consulta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IniciarConsultaRequest'
+            example:
+              pacienteId: 123
+      responses:
+        '201':
+          description: Consulta iniciada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperacionResponse'
+              example:
+                id: 501
+                mensaje: Consulta iniciada
+                estado: en_proceso
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '404':
+          description: Paciente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: PACIENTE_NO_ENCONTRADO
+                mensaje: No existe un paciente con el identificador proporcionado
+                detalles:
+                  pacienteId: 999
+                timestamp: '2026-04-25T10:45:00Z'
+        '409':
+          description: El paciente ya tiene una consulta en curso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: CONSULTA_EN_CURSO
+                mensaje: El paciente ya tiene una consulta activa
+                detalles:
+                  pacienteId: 123
+                timestamp: '2026-04-25T10:46:00Z'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /optometrista/consulta/examen:
+    post:
+      summary: Realizar examen y generar receta
+      description: Registra resultados del examen y genera receta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrarExamenRequest'
+            example:
+              pacienteId: 123
+              diagnostico: Miopia moderada
+              graduacionOjoIzquierdo: -1.75
+              graduacionOjoDerecho: -1.50
+              recomendaciones: Uso continuo durante actividades de lectura
+      responses:
+        '200':
+          description: Examen registrado y receta generada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperacionResponse'
+              example:
+                id: 501
+                mensaje: Examen registrado y receta emitida
+                estado: examen_completado
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '404':
+          description: Consulta o paciente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: RECURSO_NO_ENCONTRADO
+                mensaje: No se encontró la consulta o el paciente solicitado
+                timestamp: '2026-04-25T10:47:00Z'
+        '409':
+          description: Estado de consulta inválido para registrar examen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: ESTADO_CONSULTA_INVALIDO
+                mensaje: La consulta debe estar en estado en_proceso para registrar examen
+                timestamp: '2026-04-25T10:48:00Z'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /optometrista/lentes:
+    post:
+      summary: Solicitar fabricación de lentes
+      description: Envía la orden de fabricación de lentes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SolicitudLentesRequest'
+            example:
+              pacienteId: 123
+              tipoLente: Monofocal
+              material: Policarbonato
+              tratamiento: Antirreflejante
+      responses:
+        '202':
+          description: Solicitud enviada a fabricación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperacionResponse'
+              example:
+                id: 8901
+                mensaje: Orden de lentes enviada al laboratorio
+                estado: en_fabricacion
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '404':
+          description: Paciente no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: PACIENTE_NO_ENCONTRADO
+                mensaje: No se encontró el paciente para la orden de lentes
+                timestamp: '2026-04-25T10:49:00Z'
+        '409':
+          description: Ya existe una orden de lentes activa para el paciente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: ORDEN_DUPLICADA
+                mensaje: El paciente ya tiene una orden en proceso
+                timestamp: '2026-04-25T10:50:00Z'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntityError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /optometrista/consulta/finalizar:
+    post:
+      summary: Finalizar consulta
+      description: Finaliza la consulta del paciente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FinalizarConsultaRequest'
+            example:
+              consultaId: 501
+      responses:
+        '200':
+          description: Consulta finalizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperacionResponse'
+              example:
+                id: 501
+                mensaje: Consulta finalizada correctamente
+                estado: finalizada
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '404':
+          description: Consulta no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: CONSULTA_NO_ENCONTRADA
+                mensaje: No existe la consulta solicitada
+                timestamp: '2026-04-25T10:51:00Z'
+        '409':
+          description: La consulta ya fue finalizada previamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: CONSULTA_YA_FINALIZADA
+                mensaje: No es posible finalizar una consulta ya cerrada
+                timestamp: '2026-04-25T10:52:00Z'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  responses:
+    BadRequestError:
+      description: Solicitud inválida (estructura o datos faltantes)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            codigo: SOLICITUD_INVALIDA
+            mensaje: El cuerpo de la solicitud es inválido o incompleto
+            timestamp: '2026-04-25T10:40:00Z'
+    UnauthorizedError:
+      description: No autenticado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            codigo: NO_AUTENTICADO
+            mensaje: Se requiere autenticación para acceder al recurso
+            timestamp: '2026-04-25T10:41:00Z'
+    ForbiddenError:
+      description: Operación no permitida para el rol actual
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            codigo: ACCESO_DENEGADO
+            mensaje: El usuario no tiene permisos para esta operación
+            timestamp: '2026-04-25T10:42:00Z'
+    UnprocessableEntityError:
+      description: Reglas de negocio o validaciones semánticas incumplidas
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            codigo: VALIDACION_NEGOCIO
+            mensaje: La solicitud no cumple las reglas del dominio
+            detalles:
+              campo: graduacionOjoIzquierdo
+            timestamp: '2026-04-25T10:43:00Z'
+    InternalServerError:
+      description: Error inesperado del servidor
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            codigo: ERROR_INTERNO
+            mensaje: Ocurrió un error inesperado
+            timestamp: '2026-04-25T10:44:00Z'
+
+  schemas:
+
+    IniciarConsultaRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - pacienteId
+      properties:
+        pacienteId:
+          type: integer
+          minimum: 1
+
+    FinalizarConsultaRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - consultaId
+      properties:
+        consultaId:
+          type: integer
+          minimum: 1
+
+    OperacionResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        mensaje:
+          type: string
+        estado:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required:
+        - codigo
+        - mensaje
+        - timestamp
+      properties:
+        codigo:
+          type: string
+        mensaje:
+          type: string
+        detalles:
+          type: object
+          additionalProperties: true
+        timestamp:
+          type: string
+          format: date-time
+
+    Paciente:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        edad:
+          type: integer
+        citaFecha:
+          type: string
+          format: date-time
+
+    RegistrarExamenRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - pacienteId
+        - diagnostico
+        - graduacionOjoIzquierdo
+        - graduacionOjoDerecho
+      properties:
+        pacienteId:
+          type: integer
+          minimum: 1
+        diagnostico:
+          type: string
+          minLength: 3
+          maxLength: 300
+        graduacionOjoIzquierdo:
+          type: string
+          minLength: 1
+          maxLength: 20
+        graduacionOjoDerecho:
+          type: string
+          minLength: 1
+          maxLength: 20
+        recomendaciones:
+          type: string
+          maxLength: 500
+
+    SolicitudLentesRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - pacienteId
+        - tipoLente
+        - material
+      properties:
+        pacienteId:
+          type: integer
+          minimum: 1
+        tipoLente:
+          type: string
+          minLength: 2
+          maxLength: 80
+        material:
+          type: string
+          minLength: 2
+          maxLength: 80
+        tratamiento:
+          type: string
+          maxLength: 120
