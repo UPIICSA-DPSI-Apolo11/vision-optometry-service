@@ -1,8 +1,6 @@
 package upiicsa.dev.ServicioOptometria.Controllers;
 
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import upiicsa.dev.ServicioOptometria.Domain.Paciente;
 
@@ -13,7 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 
 @RestController
-public class OptoController {
+public class OptometristaPacienteController {
 
     private List<Paciente> pacientes = new ArrayList<>(Arrays.asList(
             new Paciente(123,"Rogelio",22,"Masculino","5591930034","garciavazquezrogelio3@gmail.com","Horticultura204", LocalDate.of(2003,5,28), LocalDate.of(2026,4,14),"normal"),
@@ -39,20 +37,6 @@ public class OptoController {
     public List<Paciente> getPacientes(){
         return pacientes;
     }
-
-    /**
-     *
-     * Servicio Rest para crear solicitud de fabricacion de lentes
-     * Metodo HTTP POST
-     */
-    /*
-    @PostMapping("/pacientes")
-    public Paciente posPaciente(@RequestBody Paciente paciente){
-        pacientes.add(pacientes);
-        return pacientes;
-    }
-
-     */
 }
 
 
