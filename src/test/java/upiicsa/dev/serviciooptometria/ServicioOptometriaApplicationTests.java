@@ -1,4 +1,4 @@
-package upiicsa.dev.ServicioOptometria;
+package upiicsa.dev.serviciooptometria;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

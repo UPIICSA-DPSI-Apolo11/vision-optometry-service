@@ -1,4 +1,4 @@
-package upiicsa.dev.ServicioOptometria;
+package upiicsa.dev.serviciooptometria;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

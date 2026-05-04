@@ -1,4 +1,4 @@
-package upiicsa.dev.ServicioOptometria.Controllers;
+package upiicsa.dev.serviciooptometria.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;

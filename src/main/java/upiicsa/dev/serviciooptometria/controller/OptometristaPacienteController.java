@@ -1,8 +1,8 @@
-package upiicsa.dev.ServicioOptometria.Controllers;
+package upiicsa.dev.serviciooptometria.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import upiicsa.dev.ServicioOptometria.Domain.Paciente;
+import upiicsa.dev.serviciooptometria.entity.Paciente;
 
 
 import java.time.LocalDate;
