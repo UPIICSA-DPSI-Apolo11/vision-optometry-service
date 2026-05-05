@@ -1,3 +1,10 @@
 spring:
-  application:
-    name: ServicioOptometria
+  datasource:
+    url: jdbc:mysql://oversrox.duckdns.org:3306/SistemaGestion
+    username: rox_test159
+    password: "Rox_test159$"
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
