@@ -29,7 +29,7 @@ public class OptometristaPacienteController {
     /**
      *
      * Servicio rest para consultar lista de pacientes disponibles para atencion
-     * metodo htpp GET
+     * metodo http GET
      * Retorna lista de pacientes
      * @return
      */
