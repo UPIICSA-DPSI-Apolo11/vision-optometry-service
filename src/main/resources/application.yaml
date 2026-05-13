@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:mysql://oversrox.duckdns.org:3306/SistemaGestion
+    url: jdbc:mysql://oversrox.duckdns.org:3306/SIGCAO
     username: rox_test159
     password: "Rox_test159$"
 
