@@ -4,6 +4,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import upiicsa.dev.serviciooptometria.dto.ExamenRequestDTO;
 import upiicsa.dev.serviciooptometria.entity.*;
+import upiicsa.dev.serviciooptometria.exception.RecursoNoEncontradoException;
+import upiicsa.dev.serviciooptometria.exception.ReglaNegocioException;
 import upiicsa.dev.serviciooptometria.repository.*;
 import upiicsa.dev.serviciooptometria.service.OptometristaConsultaService;
 
@@ -40,16 +42,22 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
 
         AsignacionPaciente asignacion = asignacionPacienteRepository
                 .findByIdAsignacionAndOptometrista(idAsignacion, optometrista)
-                .orElseThrow(() -> new RuntimeException("Asignación no encontrada para este optometrista"));
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "Asignación no encontrada para este optometrista"
+                ));
 
         if (!"ACTIVA".equalsIgnoreCase(asignacion.getEstadoAsignacion())) {
-            throw new RuntimeException("La asignación no está activa");
+            throw new ReglaNegocioException(
+                    "La asignación no está activa"
+            );
         }
 
         EstadoUsuario estadoUsuario = estadoUsuarioRepository.findBySujeto(optometrista)
-                .orElseThrow(() -> new RuntimeException("Estado de usuario no encontrado"));
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "Estado de usuario no encontrado"
+                ));
 
-        estadoUsuario.setEstado("OCUPADO");
+        estadoUsuario.setEstado("NO_DISPONIBLE");
         estadoUsuario.setFechaActualizacion(LocalDateTime.now());
 
         estadoUsuarioRepository.save(estadoUsuario);
@@ -62,11 +70,18 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
         Sujeto optometrista = obtenerSujetoPorUsername(username);
 
         AsignacionPaciente asignacion = asignacionPacienteRepository
-                .findByIdAsignacionAndOptometrista(examenRequest.getIdAsignacion(), optometrista)
-                .orElseThrow(() -> new RuntimeException("Asignación no encontrada para este optometrista"));
+                .findByIdAsignacionAndOptometrista(
+                        examenRequest.getIdAsignacion(),
+                        optometrista
+                )
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "Asignación no encontrada para este optometrista"
+                ));
 
         PerfilLaboral perfilLaboral = perfilLaboralRepository.findBySujeto(optometrista)
-                .orElseThrow(() -> new RuntimeException("Perfil laboral no encontrado"));
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "Perfil laboral no encontrado"
+                ));
 
         Examen examen = new Examen();
         examen.setPaciente(asignacion.getPaciente());
@@ -76,6 +91,7 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
         examen.setTipoExamen(examenRequest.getTipoExamen());
         examen.setFecha(LocalDateTime.now());
         examen.setResultados(examenRequest.getResultados());
+        examen.setEspecificacionesLentes(examenRequest.getEspecificacionesLentes());
         examen.setCreadoPor(username);
         examen.setFechaCreacion(LocalDateTime.now());
 
@@ -92,7 +108,9 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
 
         AsignacionPaciente asignacion = asignacionPacienteRepository
                 .findByIdAsignacionAndOptometrista(idAsignacion, optometrista)
-                .orElseThrow(() -> new RuntimeException("Asignación no encontrada para este optometrista"));
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "Asignación no encontrada para este optometrista"
+                ));
 
         asignacion.setEstadoAsignacion("FINALIZADA");
         asignacion.setFechaFin(LocalDateTime.now());
@@ -100,7 +118,9 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
         asignacionPacienteRepository.save(asignacion);
 
         EstadoUsuario estadoUsuario = estadoUsuarioRepository.findBySujeto(optometrista)
-                .orElseThrow(() -> new RuntimeException("Estado de usuario no encontrado"));
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "Estado de usuario no encontrado"
+                ));
 
         estadoUsuario.setEstado("DISPONIBLE");
         estadoUsuario.setFechaActualizacion(LocalDateTime.now());
@@ -109,8 +129,11 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
     }
 
     private Sujeto obtenerSujetoPorUsername(String username) {
+
         Credenciales credencial = credencialesRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "Usuario no encontrado"
+                ));
 
         return credencial.getSujeto();
     }

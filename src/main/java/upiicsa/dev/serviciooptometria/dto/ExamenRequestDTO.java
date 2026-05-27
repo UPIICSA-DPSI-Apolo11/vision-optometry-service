@@ -12,5 +12,6 @@ public class ExamenRequestDTO {
     private Long idAsignacion;
     private String tipoExamen;
     private Map<String, Object> resultados;
+    private Map<String, Object> especificacionesLentes;
 
 }

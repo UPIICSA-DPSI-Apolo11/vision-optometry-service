@@ -2,7 +2,7 @@ package upiicsa.dev.serviciooptometria.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import upiicsa.dev.serviciooptometria.dto.SolicitudFabricacionRequestDTO;
+import upiicsa.dev.serviciooptometria.dto.EspecificacionesLentesRequestDTO;
 import upiicsa.dev.serviciooptometria.service.OptometristaLentesService;
 
 import java.security.Principal;
@@ -18,21 +18,19 @@ public class OptometristaLentesController {
         this.lentesService = lentesService;
     }
 
-    @PostMapping("/solicitar")
-    public ResponseEntity<?> solicitarLentes(
-            @RequestBody SolicitudFabricacionRequestDTO request,
+    @PostMapping("/especificaciones")
+    public ResponseEntity<?> registrarEspecificacionesLentes(
+            @RequestBody EspecificacionesLentesRequestDTO request,
             Principal principal
     ) {
         String username = principal.getName();
 
-        Long idSolicitud = lentesService.registrarSolicitudFabricacion(request, username);
+        Long idExamen = lentesService.registrarEspecificacionesLentes(request, username);
 
         return ResponseEntity.ok(
                 Map.of(
-                        "mensaje", "Solicitud de fabricación de lentes registrada correctamente",
-                        "idSolicitud", idSolicitud,
-                        "estadoSolicitud", "PENDIENTE",
-                        "idExamen", request.getIdExamen(),
+                        "mensaje", "Especificaciones de lentes registradas correctamente",
+                        "idExamen", idExamen,
                         "idAsignacion", request.getIdAsignacion()
                 )
         );

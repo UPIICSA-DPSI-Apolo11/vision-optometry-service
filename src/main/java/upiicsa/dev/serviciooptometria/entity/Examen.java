@@ -41,6 +41,10 @@ public class Examen {
     @Column(name = "Resultados", columnDefinition = "json")
     private Map<String, Object> resultados;
 
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "Especificaciones_Lentes", columnDefinition = "json")
+    private Map<String, Object> especificacionesLentes;
+
     @Column(name = "Creado_Por")
     private String creadoPor;
 
@@ -53,39 +57,107 @@ public class Examen {
     @Column(name = "Fecha_Modificacion")
     private LocalDateTime fechaModificacion;
 
-    public Long getIdExamen() { return idExamen; }
-    public void setIdExamen(Long idExamen) { this.idExamen = idExamen; }
+    public Long getIdExamen() {
+        return idExamen;
+    }
 
-    public Sujeto getPaciente() { return paciente; }
-    public void setPaciente(Sujeto paciente) { this.paciente = paciente; }
+    public void setIdExamen(Long idExamen) {
+        this.idExamen = idExamen;
+    }
 
-    public Sujeto getUsuarioCaptura() { return usuarioCaptura; }
-    public void setUsuarioCaptura(Sujeto usuarioCaptura) { this.usuarioCaptura = usuarioCaptura; }
+    public Sujeto getPaciente() {
+        return paciente;
+    }
 
-    public Long getIdSucursal() { return idSucursal; }
-    public void setIdSucursal(Long idSucursal) { this.idSucursal = idSucursal; }
+    public void setPaciente(Sujeto paciente) {
+        this.paciente = paciente;
+    }
 
-    public AsignacionPaciente getAsignacion() { return asignacion; }
-    public void setAsignacion(AsignacionPaciente asignacion) { this.asignacion = asignacion; }
+    public Sujeto getUsuarioCaptura() {
+        return usuarioCaptura;
+    }
 
-    public String getTipoExamen() { return tipoExamen; }
-    public void setTipoExamen(String tipoExamen) { this.tipoExamen = tipoExamen; }
+    public void setUsuarioCaptura(Sujeto usuarioCaptura) {
+        this.usuarioCaptura = usuarioCaptura;
+    }
 
-    public LocalDateTime getFecha() { return fecha; }
-    public void setFecha(LocalDateTime fecha) { this.fecha = fecha; }
+    public Long getIdSucursal() {
+        return idSucursal;
+    }
 
-    public Map<String, Object> getResultados() { return resultados; }
-    public void setResultados(Map<String, Object> resultados) { this.resultados = resultados; }
+    public void setIdSucursal(Long idSucursal) {
+        this.idSucursal = idSucursal;
+    }
 
-    public String getCreadoPor() { return creadoPor; }
-    public void setCreadoPor(String creadoPor) { this.creadoPor = creadoPor; }
+    public AsignacionPaciente getAsignacion() {
+        return asignacion;
+    }
 
-    public LocalDateTime getFechaCreacion() { return fechaCreacion; }
-    public void setFechaCreacion(LocalDateTime fechaCreacion) { this.fechaCreacion = fechaCreacion; }
+    public void setAsignacion(AsignacionPaciente asignacion) {
+        this.asignacion = asignacion;
+    }
 
-    public String getModificadoPor() { return modificadoPor; }
-    public void setModificadoPor(String modificadoPor) { this.modificadoPor = modificadoPor; }
+    public String getTipoExamen() {
+        return tipoExamen;
+    }
 
-    public LocalDateTime getFechaModificacion() { return fechaModificacion; }
-    public void setFechaModificacion(LocalDateTime fechaModificacion) { this.fechaModificacion = fechaModificacion; }
+    public void setTipoExamen(String tipoExamen) {
+        this.tipoExamen = tipoExamen;
+    }
+
+    public LocalDateTime getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(LocalDateTime fecha) {
+        this.fecha = fecha;
+    }
+
+    public Map<String, Object> getResultados() {
+        return resultados;
+    }
+
+    public void setResultados(Map<String, Object> resultados) {
+        this.resultados = resultados;
+    }
+
+    public Map<String, Object> getEspecificacionesLentes() {
+        return especificacionesLentes;
+    }
+
+    public void setEspecificacionesLentes(Map<String, Object> especificacionesLentes) {
+        this.especificacionesLentes = especificacionesLentes;
+    }
+
+    public String getCreadoPor() {
+        return creadoPor;
+    }
+
+    public void setCreadoPor(String creadoPor) {
+        this.creadoPor = creadoPor;
+    }
+
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
+
+    public String getModificadoPor() {
+        return modificadoPor;
+    }
+
+    public void setModificadoPor(String modificadoPor) {
+        this.modificadoPor = modificadoPor;
+    }
+
+    public LocalDateTime getFechaModificacion() {
+        return fechaModificacion;
+    }
+
+    public void setFechaModificacion(LocalDateTime fechaModificacion) {
+        this.fechaModificacion = fechaModificacion;
+    }
 }

@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import upiicsa.dev.serviciooptometria.entity.AsignacionPaciente;
 import upiicsa.dev.serviciooptometria.entity.Credenciales;
 import upiicsa.dev.serviciooptometria.entity.Sujeto;
+import upiicsa.dev.serviciooptometria.exception.RecursoNoEncontradoException;
 import upiicsa.dev.serviciooptometria.repository.AsignacionPacienteRepository;
 import upiicsa.dev.serviciooptometria.repository.CredencialesRepository;
 import upiicsa.dev.serviciooptometria.service.OptometristaPacienteService;
@@ -28,7 +29,7 @@ public class OptometristaPacienteServiceImpl implements OptometristaPacienteServ
     public List<AsignacionPaciente> obtenerPacientesAsignados(String username) {
 
         Credenciales credencial = credencialesRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado en Credenciales"));
 
         Sujeto optometrista = credencial.getSujeto();
 

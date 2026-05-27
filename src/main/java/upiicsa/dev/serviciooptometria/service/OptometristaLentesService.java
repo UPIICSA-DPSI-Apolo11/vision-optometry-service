@@ -1,8 +1,11 @@
 package upiicsa.dev.serviciooptometria.service;
 
-import upiicsa.dev.serviciooptometria.dto.SolicitudFabricacionRequestDTO;
+import upiicsa.dev.serviciooptometria.dto.EspecificacionesLentesRequestDTO;
 
 public interface OptometristaLentesService {
 
-    Long registrarSolicitudFabricacion(SolicitudFabricacionRequestDTO request, String username);
+    Long registrarEspecificacionesLentes(
+            EspecificacionesLentesRequestDTO request,
+            String username
+    );
 }
