@@ -6,7 +6,7 @@ import upiicsa.dev.serviciooptometria.entity.Examen;
 
 import java.util.Optional;
 
-public interface ExamenRepository extends JpaRepository<Examen, Long> {
+public interface ExamenRepository extends JpaRepository<Examen, Integer> {
 
     Optional<Examen> findTopByAsignacionOrderByFechaCreacionDesc(
             AsignacionPaciente asignacion

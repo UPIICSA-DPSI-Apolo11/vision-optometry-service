@@ -23,9 +23,13 @@ public class OptometristaLentesController {
             @RequestBody EspecificacionesLentesRequestDTO request,
             Principal principal
     ) {
+
         String username = principal.getName();
 
-        Long idExamen = lentesService.registrarEspecificacionesLentes(request, username);
+        Integer idExamen = lentesService.registrarEspecificacionesLentes(
+                request,
+                username
+        );
 
         return ResponseEntity.ok(
                 Map.of(

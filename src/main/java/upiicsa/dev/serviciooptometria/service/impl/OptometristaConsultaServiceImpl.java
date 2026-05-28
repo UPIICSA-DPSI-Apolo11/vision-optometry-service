@@ -36,7 +36,7 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
 
     @Override
     @Transactional
-    public void iniciarConsulta(Long idAsignacion, String username) {
+    public void iniciarConsulta(Integer idAsignacion, String username) {
 
         Sujeto optometrista = obtenerSujetoPorUsername(username);
 
@@ -65,7 +65,7 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
 
     @Override
     @Transactional
-    public Long registrarExamen(ExamenRequestDTO examenRequest, String username) {
+    public Integer registrarExamen(ExamenRequestDTO examenRequest, String username) {
 
         Sujeto optometrista = obtenerSujetoPorUsername(username);
 
@@ -102,7 +102,7 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
 
     @Override
     @Transactional
-    public void finalizarConsulta(Long idAsignacion, String username) {
+    public void finalizarConsulta(Integer idAsignacion, String username) {
 
         Sujeto optometrista = obtenerSujetoPorUsername(username);
 

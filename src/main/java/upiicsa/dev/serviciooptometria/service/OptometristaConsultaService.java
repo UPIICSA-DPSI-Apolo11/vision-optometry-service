@@ -4,9 +4,9 @@ import upiicsa.dev.serviciooptometria.dto.ExamenRequestDTO;
 
 public interface OptometristaConsultaService {
 
-    void iniciarConsulta(Long idAsignacion, String username);
+    void iniciarConsulta(Integer idAsignacion, String username);
 
-    Long registrarExamen(ExamenRequestDTO examenRequest, String username);
+    Integer registrarExamen(ExamenRequestDTO examenRequest, String username);
 
-    void finalizarConsulta(Long idAsignacion, String username);
+    void finalizarConsulta(Integer idAsignacion, String username);
 }

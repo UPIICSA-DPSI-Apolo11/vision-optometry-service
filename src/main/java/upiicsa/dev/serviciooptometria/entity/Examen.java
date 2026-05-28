@@ -14,7 +14,7 @@ public class Examen {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "IDExamen")
-    private Long idExamen;
+    private Integer idExamen;
 
     @ManyToOne
     @JoinColumn(name = "ID_Sujeto", referencedColumnName = "ID_Sujeto")
@@ -25,7 +25,7 @@ public class Examen {
     private Sujeto usuarioCaptura;
 
     @Column(name = "ID_Sucursal")
-    private Long idSucursal;
+    private Integer idSucursal;
 
     @ManyToOne
     @JoinColumn(name = "ID_Asignacion", referencedColumnName = "ID_Asignacion")
@@ -57,11 +57,11 @@ public class Examen {
     @Column(name = "Fecha_Modificacion")
     private LocalDateTime fechaModificacion;
 
-    public Long getIdExamen() {
+    public Integer getIdExamen() {
         return idExamen;
     }
 
-    public void setIdExamen(Long idExamen) {
+    public void setIdExamen(Integer idExamen) {
         this.idExamen = idExamen;
     }
 
@@ -81,11 +81,11 @@ public class Examen {
         this.usuarioCaptura = usuarioCaptura;
     }
 
-    public Long getIdSucursal() {
+    public Integer getIdSucursal() {
         return idSucursal;
     }
 
-    public void setIdSucursal(Long idSucursal) {
+    public void setIdSucursal(Integer idSucursal) {
         this.idSucursal = idSucursal;
     }
 

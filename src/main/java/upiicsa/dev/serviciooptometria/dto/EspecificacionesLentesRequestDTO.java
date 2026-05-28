@@ -4,25 +4,25 @@ import java.util.Map;
 
 public class EspecificacionesLentesRequestDTO {
 
-    private Long idExamen;
+    private Integer idExamen;
 
-    private Long idAsignacion;
+    private Integer idAsignacion;
 
     private Map<String, Object> especificacionesLentes;
 
-    public Long getIdExamen() {
+    public Integer getIdExamen() {
         return idExamen;
     }
 
-    public void setIdExamen(Long idExamen) {
+    public void setIdExamen(Integer idExamen) {
         this.idExamen = idExamen;
     }
 
-    public Long getIdAsignacion() {
+    public Integer getIdAsignacion() {
         return idAsignacion;
     }
 
-    public void setIdAsignacion(Long idAsignacion) {
+    public void setIdAsignacion(Integer idAsignacion) {
         this.idAsignacion = idAsignacion;
     }
 

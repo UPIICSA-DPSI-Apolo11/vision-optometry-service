@@ -5,7 +5,7 @@ import upiicsa.dev.serviciooptometria.entity.Credenciales;
 
 import java.util.Optional;
 
-public interface CredencialesRepository extends JpaRepository<Credenciales, Long> {
+public interface CredencialesRepository extends JpaRepository<Credenciales, Integer> {
 
     Optional<Credenciales> findByUsername(String username);
 }

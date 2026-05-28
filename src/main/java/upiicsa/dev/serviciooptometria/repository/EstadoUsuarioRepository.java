@@ -6,7 +6,7 @@ import upiicsa.dev.serviciooptometria.entity.Sujeto;
 
 import java.util.Optional;
 
-public interface EstadoUsuarioRepository extends JpaRepository<EstadoUsuario, Long> {
+public interface EstadoUsuarioRepository extends JpaRepository<EstadoUsuario, Integer> {
 
     Optional<EstadoUsuario> findBySujeto(Sujeto sujeto);
 }

@@ -4,7 +4,7 @@ import upiicsa.dev.serviciooptometria.dto.EspecificacionesLentesRequestDTO;
 
 public interface OptometristaLentesService {
 
-    Long registrarEspecificacionesLentes(
+    Integer registrarEspecificacionesLentes(
             EspecificacionesLentesRequestDTO request,
             String username
     );

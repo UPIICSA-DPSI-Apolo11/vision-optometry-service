@@ -20,7 +20,7 @@ public class OptometristaConsultaController {
 
     @PostMapping("/iniciar/{idAsignacion}")
     public ResponseEntity<?> iniciarConsulta(
-            @PathVariable Long idAsignacion,
+            @PathVariable Integer idAsignacion,
             Principal principal
     ) {
 
@@ -31,7 +31,7 @@ public class OptometristaConsultaController {
         return ResponseEntity.ok(
                 Map.of(
                         "mensaje", "Consulta iniciada correctamente",
-                        "estadoOptometrista", "OCUPADO",
+                        "estadoOptometrista", "NO_DISPONIBLE",
                         "idAsignacion", idAsignacion
                 )
         );
@@ -45,7 +45,7 @@ public class OptometristaConsultaController {
 
         String username = principal.getName();
 
-        Long idExamen = consultaService.registrarExamen(examenRequest, username);
+        Integer idExamen = consultaService.registrarExamen(examenRequest, username);
 
         return ResponseEntity.ok(
                 Map.of(
@@ -58,7 +58,7 @@ public class OptometristaConsultaController {
 
     @PostMapping("/finalizar/{idAsignacion}")
     public ResponseEntity<?> finalizarConsulta(
-            @PathVariable Long idAsignacion,
+            @PathVariable Integer idAsignacion,
             Principal principal
     ) {
 

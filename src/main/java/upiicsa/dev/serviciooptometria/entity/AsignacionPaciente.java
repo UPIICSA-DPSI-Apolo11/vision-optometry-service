@@ -10,7 +10,7 @@ public class AsignacionPaciente {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_Asignacion")
-    private Long idAsignacion;
+    private Integer idAsignacion;
 
     @ManyToOne
     @JoinColumn(name = "ID_Paciente", referencedColumnName = "ID_Sujeto")
@@ -35,11 +35,11 @@ public class AsignacionPaciente {
     @Column(name = "Fecha_Creacion")
     private LocalDateTime fechaCreacion;
 
-    public Long getIdAsignacion() {
+    public Integer getIdAsignacion() {
         return idAsignacion;
     }
 
-    public void setIdAsignacion(Long idAsignacion) {
+    public void setIdAsignacion(Integer idAsignacion) {
         this.idAsignacion = idAsignacion;
     }
 

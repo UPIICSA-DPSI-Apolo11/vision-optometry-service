@@ -15,7 +15,7 @@ public interface AsignacionPacienteRepository extends JpaRepository<AsignacionPa
     );
 
     Optional<AsignacionPaciente> findByIdAsignacionAndOptometrista(
-            Long idAsignacion,
+            Integer idAsignacion,
             Sujeto optometrista
     );
 }

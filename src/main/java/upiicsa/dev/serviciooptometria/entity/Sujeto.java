@@ -11,7 +11,7 @@ public class Sujeto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID_Sujeto")
-    private Long idSujeto;
+    private Integer idSujeto;
 
     @Column(name = "Nombre")
     private String nombre;
@@ -28,11 +28,11 @@ public class Sujeto {
     @Column(name = "Fecha_Nacimiento")
     private LocalDate fechaNacimiento;
 
-    @Column(name = "Genero")
+    @Column(name = "Genero", columnDefinition = "CHAR")
     private String genero;
 
     @Column(name = "ID_Estatus")
-    private Long idEstatus;
+    private Integer idEstatus;
 
     @Column(name = "Creado_Por")
     private String creadoPor;
@@ -46,11 +46,11 @@ public class Sujeto {
     @Column(name = "Fecha_Modificacion")
     private LocalDateTime fechaModificacion;
 
-    public Long getIdSujeto() {
+    public Integer getIdSujeto() {
         return idSujeto;
     }
 
-    public void setIdSujeto(Long idSujeto) {
+    public void setIdSujeto(Integer idSujeto) {
         this.idSujeto = idSujeto;
     }
 
@@ -102,11 +102,11 @@ public class Sujeto {
         this.genero = genero;
     }
 
-    public Long getIdEstatus() {
+    public Integer getIdEstatus() {
         return idEstatus;
     }
 
-    public void setIdEstatus(Long idEstatus) {
+    public void setIdEstatus(Integer idEstatus) {
         this.idEstatus = idEstatus;
     }
 

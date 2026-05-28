@@ -32,10 +32,11 @@ public class OptometristaLentesServiceImpl implements OptometristaLentesService 
 
     @Override
     @Transactional
-    public Long registrarEspecificacionesLentes(
+    public Integer registrarEspecificacionesLentes(
             EspecificacionesLentesRequestDTO request,
             String username
     ) {
+
         Sujeto optometrista = obtenerSujetoPorUsername(username);
 
         AsignacionPaciente asignacion = asignacionPacienteRepository
@@ -52,13 +53,17 @@ public class OptometristaLentesServiceImpl implements OptometristaLentesService 
                         "Examen no encontrado"
                 ));
 
-        if (!examen.getAsignacion().getIdAsignacion().equals(asignacion.getIdAsignacion())) {
+        if (!examen.getAsignacion().getIdAsignacion().equals(
+                asignacion.getIdAsignacion()
+        )) {
             throw new RecursoNoEncontradoException(
                     "El examen no pertenece a la asignación indicada"
             );
         }
 
-        examen.setEspecificacionesLentes(request.getEspecificacionesLentes());
+        examen.setEspecificacionesLentes(
+                request.getEspecificacionesLentes()
+        );
 
         Examen examenGuardado = examenRepository.save(examen);
 
@@ -66,6 +71,7 @@ public class OptometristaLentesServiceImpl implements OptometristaLentesService 
     }
 
     private Sujeto obtenerSujetoPorUsername(String username) {
+
         Credenciales credencial = credencialesRepository.findByUsername(username)
                 .orElseThrow(() -> new RecursoNoEncontradoException(
                         "Usuario no encontrado"

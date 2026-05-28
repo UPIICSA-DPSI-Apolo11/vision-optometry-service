@@ -6,7 +6,7 @@ import upiicsa.dev.serviciooptometria.entity.Sujeto;
 
 import java.util.Optional;
 
-public interface PerfilLaboralRepository extends JpaRepository<PerfilLaboral, Long> {
+public interface PerfilLaboralRepository extends JpaRepository<PerfilLaboral, Integer> {
 
     Optional<PerfilLaboral> findBySujeto(Sujeto sujeto);
 }
