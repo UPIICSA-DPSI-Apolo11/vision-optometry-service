@@ -57,7 +57,7 @@ public class OptometristaConsultaServiceImpl implements OptometristaConsultaServ
                         "Estado de usuario no encontrado"
                 ));
 
-        estadoUsuario.setEstado("NO_DISPONIBLE");
+        estadoUsuario.setEstado("OCUPADO");
         estadoUsuario.setFechaActualizacion(LocalDateTime.now());
 
         estadoUsuarioRepository.save(estadoUsuario);

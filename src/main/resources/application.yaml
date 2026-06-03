@@ -1,3 +1,8 @@
+server:
+  port: 8086
+  servlet:
+    context-path: /api
+
 spring:
   datasource:
     url: jdbc:mysql://oversrox.duckdns.org:3306/SIGCAO
@@ -10,3 +15,7 @@ spring:
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
     show-sql: true
+
+optometria:
+  limbo:
+    id-rol-optometrista: 3

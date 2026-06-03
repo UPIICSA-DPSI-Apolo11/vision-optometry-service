@@ -21,10 +21,10 @@ public class OptometristaLentesController {
     @PostMapping("/especificaciones")
     public ResponseEntity<?> registrarEspecificacionesLentes(
             @RequestBody EspecificacionesLentesRequestDTO request,
-            Principal principal
+            @RequestHeader(value = "X-Username", required = false) String xUsername
     ) {
 
-        String username = principal.getName();
+        String username = xUsername != null ? xUsername : "opto.carmen";
 
         Integer idExamen = lentesService.registrarEspecificacionesLentes(
                 request,

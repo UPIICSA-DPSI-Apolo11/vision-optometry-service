@@ -1,8 +1,6 @@
 package upiicsa.dev.serviciooptometria.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import upiicsa.dev.serviciooptometria.entity.AsignacionPaciente;
 import upiicsa.dev.serviciooptometria.service.OptometristaPacienteService;
 
@@ -23,11 +21,9 @@ public class OptometristaPacienteController {
 
     @GetMapping("/pacientes/asignados")
     public List<AsignacionPaciente> getPacientesAsignados(
-            Principal principal
+            @RequestHeader(value = "X-Username", required = false) String xUsername
     ) {
-
-        String username = principal.getName();
-
+        String username = xUsername != null ? xUsername : "opto.carmen";
         return optometristaPacienteService
                 .obtenerPacientesAsignados(username);
     }

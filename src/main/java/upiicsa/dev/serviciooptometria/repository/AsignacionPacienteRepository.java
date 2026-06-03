@@ -7,7 +7,7 @@ import upiicsa.dev.serviciooptometria.entity.Sujeto;
 import java.util.List;
 import java.util.Optional;
 
-public interface AsignacionPacienteRepository extends JpaRepository<AsignacionPaciente, Long> {
+public interface AsignacionPacienteRepository extends JpaRepository<AsignacionPaciente, Integer> {
 
     List<AsignacionPaciente> findByOptometristaAndEstadoAsignacion(
             Sujeto optometrista,
