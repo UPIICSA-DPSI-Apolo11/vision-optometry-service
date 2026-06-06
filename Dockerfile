@@ -14,7 +14,7 @@ FROM eclipse-temurin:17-jre-jammy AS runtime
 WORKDIR /app
 
 # Spring Boot default HTTP port.
-EXPOSE 8080
+EXPOSE 8086
 
 # Optional JVM tuning for containers.
 ENV JAVA_OPTS="-XX:MaxRAMPercentage=75.0 -XX:+UseContainerSupport"
